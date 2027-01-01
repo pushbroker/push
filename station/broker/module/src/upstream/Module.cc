@@ -1,0 +1,9 @@
+export module push.broker:upstream;
+export import :upstream.GatewayClient;
+export import :upstream.HandshakeException;
+export import :upstream.HubClient;
+export import :upstream.Peer;
+export import :upstream.PeerClient;
+export import :upstream.PeerConnection;
+export import :upstream.PeerList;
+export import :upstream.PeerUnitEngine;

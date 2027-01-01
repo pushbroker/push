@@ -1,0 +1,16 @@
+edition = "2026";
+package push.messages.mq.schema;
+
+import "common.proto";
+import "primitives.proto";
+
+local message MqMessage {
+  oneof message {
+    MqNotificationMessage notification = 1;
+  }
+}
+
+local message MqNotificationMessage {
+  push.messages.schema.Uuid session_id = 1;
+  push.messages.schema.NotificationMessage notification = 2;
+}

@@ -1,0 +1,9 @@
+product: jvm/lib
+
+apply:
+  - //templates/common.module-template.yaml
+
+dependencies:
+  - $libs.bouncycastle
+  - $libs.kotlinx.io
+  - //messages

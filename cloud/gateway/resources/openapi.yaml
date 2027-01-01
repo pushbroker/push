@@ -1,0 +1,92 @@
+openapi: 3.1.0
+info:
+  title: PushBroker API
+  version: '0.1'
+security:
+  - jwtAuth: [ ]
+paths:
+  /applications:
+    post:
+      tags:
+        - applications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateApplicationRequest'
+      responses:
+        '201':
+          description: Created
+        '401':
+          description: Unauthorized
+  /notifications:
+    post:
+      tags:
+        - notifications
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateNotificationRequest'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateNotificationResponse'
+        '401':
+          description: Unauthorized
+components:
+  schemas:
+    CreateApplicationRequest:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+    CreateNotificationRequest:
+      type: object
+      required:
+        - scope
+        - content
+      properties:
+        scope:
+          type: object
+          required:
+            - application
+          properties:
+            application:
+              type: string
+            session:
+              type: string
+              format: uuid
+            instance:
+              type: string
+        content:
+          type: string
+        toast:
+          type: object
+          required:
+            - title
+            - body
+          properties:
+            title:
+              type: string
+            body:
+              type: string
+              default: ''
+    CreateNotificationResponse:
+      type: object
+      required:
+        - id
+      properties:
+        id:
+          type: string
+          format: uuid
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: jwt

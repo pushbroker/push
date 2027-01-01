@@ -1,0 +1,30 @@
+on:
+  push:
+    branches:
+      - '**'
+    paths:
+      - '.github/**'
+      - 'cloud/**'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: install Kotlin Toolchain
+        run: curl -fsSL https://kotl.in/install.sh | sh
+
+      - name: build
+        run: kotlin build
+        working-directory: cloud
+
+      - name: test
+        run: kotlin test
+        working-directory: cloud
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: cloud-build
+          path: cloud/build/reports

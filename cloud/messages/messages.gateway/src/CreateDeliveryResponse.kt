@@ -1,0 +1,7 @@
+package push.messages.gateway
+
+import kotlinx.serialization.Serializable
+import push.messages.gateway.serialization.CreateDeliveryResponseSerializer
+
+@Serializable(CreateDeliveryResponseSerializer::class)
+class CreateDeliveryResponse

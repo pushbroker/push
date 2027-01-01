@@ -1,0 +1,15 @@
+apply:
+  - //templates/seialization.module-template.yaml
+
+dependencies:
+  - $kotlin.serialization.protobuf
+
+plugins:
+  protoc-gen-kts:
+    enabled: true
+    version: 4.37.1
+
+settings:
+  kotlin:
+    optIns:
+      - kotlinx.serialization.ExperimentalSerializationApi

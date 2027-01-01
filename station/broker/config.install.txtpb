@@ -1,0 +1,4 @@
+server_url: "https://push.broker"
+cache_timeout: "01:00:00"
+retry_timeout: "00:00:10"
+instance_name_length: 4

@@ -1,0 +1,50 @@
+edition = "2026";
+package push.messages.gateway.schema;
+
+import "primitives.proto";
+
+local message GetClustersResponse {
+  message Cluster {
+    message Hub {
+      bytes ip_address = 1;
+      int32 ws_port = 2;
+    }
+    push.messages.schema.PublicKey public_key = 1;
+    repeated Hub hubs = 2;
+  }
+
+  repeated Cluster clusters = 1;
+}
+
+local message CreateSessionRequest {
+  push.messages.schema.PublicKey public_key = 1;
+}
+
+local message CreateSessionResponse {
+  push.messages.schema.Uuid session_id = 1;
+}
+
+local message CreateSessionLinkRequest {
+  push.messages.schema.Uuid session_id = 1;
+  string version = 2;
+}
+
+local message CreateSessionLinkResponse {
+  push.messages.schema.Uuid session_link_id = 1;
+  push.messages.schema.PublicKey session_public_key = 2;
+  bytes api_token = 3;
+}
+
+local message CreateDeliveryRequest {
+  enum DeliveryStatus {
+    UNSPECIFIED = 0;
+    ERROR = 1;
+    SUCCESS = 2;
+  }
+
+  push.messages.schema.Uuid notification_id = 1;
+  DeliveryStatus status = 2;
+}
+
+local message CreateDeliveryResponse {
+}

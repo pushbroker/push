@@ -1,0 +1,20 @@
+{
+  "server": {
+    "port": 8081,
+    "websocket": {
+      "pingInterval": "PT1M",
+      "pongTimeout": "PT10S"
+    }
+  },
+  "mq": {
+    "project": "push",
+    "subscription": "any",
+    "endpoint": "mq.localhost:8085",
+    "shutdownDuration": "PT15S"
+  },
+  "gateway": {
+    "url": "http://gateway.localhost:8080",
+    "token": "AAECAwQFBgcICQoLDA0ODwwJBgMA"
+  },
+  "privateKeyPath": "cluster/key.der"
+}

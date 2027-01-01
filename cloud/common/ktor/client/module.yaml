@@ -1,0 +1,10 @@
+product: jvm/lib
+
+apply:
+  - //templates/common.module-template.yaml
+  - //templates/ktor-client.module-template.yaml
+
+dependencies:
+  - $ktor.client.contentNegotiation
+  - $ktor.client.logging
+  - //common/ktor

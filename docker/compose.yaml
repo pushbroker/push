@@ -1,0 +1,100 @@
+name: push
+
+services:
+
+  postgres:
+    image: postgres:18
+    restart: always
+    environment:
+      - POSTGRES_PASSWORD=postgres
+    volumes:
+      - ./settings/postgres:/docker-entrypoint-initdb.d
+    ports:
+      - "5432:5432"
+    networks:
+      default:
+        aliases:
+          - db.localhost
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+
+  pubsub:
+    image: google/cloud-sdk:emulators
+    restart: always
+    command: bash -c "/opt/pubsub/run.sh"
+    volumes:
+      - ./settings/pubsub:/opt/pubsub
+    ports:
+      - "8085:8085"
+    networks:
+      default:
+        aliases:
+          - mq.localhost
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8085/" ]
+
+  kotlin-toolchain:
+    build:
+      context: .
+      dockerfile: kotlin-toolchain.dockerfile
+    image: kotlin-toolchain:latest
+    volumes:
+      - ../cloud:/project
+      - ./output/cloud:/project/build
+
+  flyway:
+    image: redgate/flyway
+    command: migrate
+    volumes:
+      - ./settings/flyway:/flyway/conf
+      - ../database:/flyway/sql
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  cloud-gateway:
+    image: eclipse-temurin:25-jre
+    command: [ "java", "-jar", "/gateway/gateway-jvm-executable.jar" ]
+    volumes:
+      - ./output/cloud/tasks/_gateway_executableJarJvm:/gateway
+    ports:
+      - "8080:8080"
+    networks:
+      default:
+        aliases:
+          - gateway.localhost
+    depends_on:
+      postgres:
+        condition: service_healthy
+      pubsub:
+        condition: service_healthy
+      flyway:
+        condition: service_completed_successfully
+
+  cloud-cluster:
+    image: eclipse-temurin:25-jre
+    command: [ "java", "-jar", "/cluster/cluster-jvm-executable.jar" ]
+    volumes:
+      - ./output/cloud/tasks/_cluster_executableJarJvm:/cluster
+      - ../cloud/cluster/key.der:/cluster/key.der
+    ports:
+      - "8081:8081"
+    networks:
+      default:
+        aliases:
+          - cluster.localhost
+    depends_on:
+      pubsub:
+        condition: service_healthy
+
+  cloud-hub:
+    image: eclipse-temurin:25-jre
+    command: [ "java", "-jar", "/hub/hub-jvm-executable.jar" ]
+    volumes:
+      - ./output/cloud/tasks/_hub_executableJarJvm:/hub
+    ports:
+      - "8082:8082"
+    networks:
+      default:
+        aliases:
+          - hub.localhost

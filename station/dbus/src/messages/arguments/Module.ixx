@@ -1,0 +1,13 @@
+export module push.dbus:messages.arguments;
+export import :messages.arguments.DBusArrayArgument;
+export import :messages.arguments.DBusBooleanArgument;
+export import :messages.arguments.DBusDictionaryArgument;
+export import :messages.arguments.DBusDictionaryEntryArgument;
+export import :messages.arguments.DBusInt32Argument;
+export import :messages.arguments.DBusMessageArgument;
+export import :messages.arguments.DBusMessageArgumentsReader;
+export import :messages.arguments.DBusMessageArgumentsWriter;
+export import :messages.arguments.DBusMessageArgumentVariant;
+export import :messages.arguments.DBusStringArgument;
+export import :messages.arguments.DBusUInt32Argument;
+export import :messages.arguments.DBusVariantArgument;

@@ -1,0 +1,16 @@
+product: jvm/amper-plugin
+
+apply:
+  - //templates/ktor-client.module-template.yaml
+
+dependencies:
+  - $libs.logback.classic
+
+pluginInfo:
+  settingsClass: Settings
+
+settings:
+  kotlin:
+    version: 2.5.0
+    freeCompilerArgs:
+      - -Xcompanion-blocks-and-extensions

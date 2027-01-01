@@ -1,0 +1,36 @@
+product: jvm/app
+
+apply:
+  - //templates/common.module-template.yaml
+  - //templates/ktor-server.module-template.yaml
+  - //templates/seialization.module-template.yaml
+
+dependencies:
+  - $ktor.client.java
+  - $ktor.serialization.kotlinx.json
+  - $ktor.serialization.kotlinx.protobuf
+  - $ktor.server.auth
+  - $ktor.server.auth.jwt
+  - $ktor.server.callLogging
+  - $ktor.server.contentNegotiation
+  - $ktor.server.netty
+  - $ktor.server.swagger
+  - $libs.exposed
+  - $libs.koin.ktor
+  - $libs.postgresql
+  - //common
+  - //common/application
+  - //common/infrastructure
+  - //common/ktor
+  - //gateway/data
+  - //gateway/routing
+  - //messages
+  - //messages/messages.gateway
+  - //messages/messages.mq
+  - //mq
+  - //types
+
+settings:
+  kotlin:
+    optIns:
+      - kotlinx.serialization.ExperimentalSerializationApi

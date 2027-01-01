@@ -1,0 +1,59 @@
+edition = "2026";
+package push.messages.session.schema;
+
+import "common.proto";
+import "primitives.proto";
+
+local message SessionClientCreateSessionLinkRequest {
+  message ApplicationsCollection {
+    repeated string applications = 1;
+  }
+
+  push.messages.schema.Uuid session_id = 1;
+  map<string, ApplicationsCollection> projects = 2;
+  string version = 3;
+}
+
+local message SessionServerCreateSessionLinkResponse {
+  message Success {
+    bytes api_token = 1;
+  }
+
+  message Error {
+    enum Code {
+      UNSPECIFIED = 0;
+      TRY_AGAIN = 1;
+      INVALID_SESSION = 2;
+    };
+
+    Code code = 1;
+  }
+
+  oneof result {
+    Success success = 1;
+    Error error = 2;
+  }
+}
+
+local message SessionServerMessage {
+  oneof message {
+    push.messages.schema.NotificationMessage notification = 1;
+  }
+}
+
+local message SessionClientMessage {
+  message AddApplicationRequest {
+    string project = 1;
+    string application = 2;
+  }
+
+  message RemoveApplicationRequest {
+    string project = 1;
+    string application = 2;
+  }
+
+  oneof message {
+    AddApplicationRequest add_application_request = 1;
+    RemoveApplicationRequest remove_application_request = 2;
+  }
+}

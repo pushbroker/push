@@ -1,0 +1,8 @@
+product: jvm/lib
+
+apply:
+  - //templates/common.module-template.yaml
+  - //templates/ktor.module-template.yaml
+
+dependencies:
+  - $ktor.http

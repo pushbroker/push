@@ -1,0 +1,55 @@
+edition = "2026";
+package push.messages.cluster.schema;
+
+import "common.proto";
+import "primitives.proto";
+
+local message SessionLinkMessage {
+  push.messages.schema.Uuid session_link_id = 1;
+  push.messages.schema.Cryptogram cryptogram = 2;
+}
+
+local message ClusterServerMessage {
+  message CreateSessionLinkResponse {
+    message Success {
+      push.messages.schema.Uuid session_link_id = 1;
+      push.messages.schema.Cryptogram cryptogram = 2;
+    }
+
+    message Error {
+      push.messages.schema.Cryptogram cryptogram = 1;
+    }
+
+    push.messages.schema.Uuid request_id = 1;
+    oneof result {
+      Success success = 2;
+      Error error = 3;
+    }
+  }
+
+
+  push.messages.schema.Uuid track = 1;
+  oneof message {
+    SessionLinkMessage session_link_message = 2;
+    CreateSessionLinkResponse create_session_link_response = 3;
+  }
+}
+
+local message ClusterClientMessage {
+  message CreateSessionLinkRequest {
+    push.messages.schema.Uuid request_id = 1;
+    push.messages.schema.PublicKey ephemeral_key = 2;
+    push.messages.schema.Cryptogram cryptogram = 3;
+  }
+
+  message RemoveSessionLinkRequest {
+    push.messages.schema.Uuid session_link_id = 1;
+  }
+
+  push.messages.schema.Uuid track = 1;
+  oneof message {
+    SessionLinkMessage session_link_message = 2;
+    CreateSessionLinkRequest create_session_link_request = 3;
+    RemoveSessionLinkRequest remove_session_link_request = 4;
+  }
+}

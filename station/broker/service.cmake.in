@@ -1,0 +1,12 @@
+[Unit]
+After=dbus.socket network.target
+
+[Service]
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/@CMAKE_PROJECT_NAME@ --system-storage=@CMAKE_INSTALL_FULL_SYSCONFDIR@/@CMAKE_PROJECT_NAME@
+Type=dbus
+BusName=@CMAKE_PROJECT_NAME@
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

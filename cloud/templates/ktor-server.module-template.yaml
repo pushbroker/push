@@ -1,0 +1,2 @@
+apply:
+  - //templates/ktor.module-template.yaml

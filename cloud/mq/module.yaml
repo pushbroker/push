@@ -1,0 +1,16 @@
+product: jvm/lib
+
+apply:
+  - //templates/common.module-template.yaml
+  - //templates/seialization.module-template.yaml
+
+dependencies:
+  - $kotlin.serialization.protobuf
+  - $libs.google.cloud.pubsub
+  - $libs.kotlinx.coroutines
+  - //messages/messages.mq
+
+settings:
+  kotlin:
+    optIns:
+      - kotlinx.serialization.ExperimentalSerializationApi

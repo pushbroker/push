@@ -1,0 +1,25 @@
+modules:
+  - cluster
+  - common
+  - common/application
+  - common/infrastructure
+  - common/ktor
+  - common/ktor/client
+  - common/ktor/server
+  - crypto
+  - gateway
+  - gateway/data
+  - gateway/routing
+  - hub
+  - messages
+  - messages/messages.cluster
+  - messages/messages.gateway
+  - messages/messages.hub
+  - messages/messages.mq
+  - messages/messages.session
+  - mq
+  - protoc-gen-kts
+  - types
+
+plugins:
+  - ./protoc-gen-kts

@@ -1,0 +1,82 @@
+on:
+  push:
+    branches:
+      - '**'
+    paths:
+      - '.github/**'
+      - 'cloud/**/*.proto'
+      - 'station/**'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: install packages
+        run: |
+          pacman -Syu --noconfirm
+          pacman -S --noconfirm \
+            cmake ninja \
+            gcc \
+            pkgconf \
+            protobuf \
+            gtest lcov \
+
+      - uses: actions/checkout@v7
+        with:
+          repository: cppism/logging
+          path: cppism.logging
+          ref: v0.1.0
+      - name: install cppism.logging
+        run: |
+          cmake -DCMAKE_BUILD_TYPE=Release -G Ninja -B build
+          cmake --build build
+          cmake --install build
+        working-directory: cppism.logging
+
+      - uses: actions/checkout@v7
+        with:
+          repository: cppism/stc
+          path: cppism.stc
+          ref: v0.1.0
+      - name: install cppism.stc
+        run: |
+          cmake -DCMAKE_BUILD_TYPE=Release -G Ninja -B build
+          cmake --build build
+          cmake --install build
+        working-directory: cppism.stc
+
+      - name: build
+        run: |
+          cmake --preset code-coverage -B build
+          cmake --build build
+        working-directory: station
+
+      - name: test
+        run: dbus-run-session -- ctest --output-on-failure
+        working-directory: station/build
+
+      - run: mkdir -p station/build/reports/code-coverage
+      - name: code coverage
+        run: |
+          lcov --capture \
+            --directory $GITHUB_WORKSPACE/station \
+            --no-external \
+            --exclude build/ --exclude */test/ \
+            --ignore-errors inconsistent \
+            --output-file report.lcov
+          genhtml *.lcov \
+            --ignore-errors inconsistent \
+            --output-directory html
+        working-directory: station/build/reports/code-coverage
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: station-build
+          path: |
+            station/build/reports
+            station/build/Testing/Temporary/LastTest.log

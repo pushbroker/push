@@ -1,0 +1,5 @@
+apply:
+  - //templates/ktor.module-template.yaml
+
+dependencies:
+  - $ktor.client.cio

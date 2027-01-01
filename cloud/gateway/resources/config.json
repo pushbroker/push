@@ -1,0 +1,22 @@
+{
+  "server": {
+    "port": 8080
+  },
+  "database": {
+    "driver": "postgresql",
+    "host": "db.localhost",
+    "name": "push",
+    "username": "push",
+    "password": "push",
+    "initPoolSize": 0,
+    "maxPoolSize": 5,
+    "maxIdleTime": "PT5M",
+    "maxAcquireTime": "PT5S"
+  },
+  "mq": {
+    "project": "push",
+    "topic": "notifications",
+    "endpoint": "mq.localhost:8085",
+    "shutdownDuration": "PT15S"
+  }
+}

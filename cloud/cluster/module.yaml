@@ -1,0 +1,31 @@
+product: jvm/app
+
+apply:
+  - //templates/common.module-template.yaml
+  - //templates/ktor-server.module-template.yaml
+  - //templates/seialization.module-template.yaml
+
+dependencies:
+  - $ktor.client.auth
+  - $ktor.serialization.kotlinx.protobuf
+  - $ktor.server.cio
+  - $ktor.server.websockets
+  - //common/application
+  - //common/infrastructure
+  - //common/ktor
+  - //common/ktor/client
+  - //common/ktor/server
+  - //crypto
+  - //gateway/routing
+  - //messages
+  - //messages/messages.cluster
+  - //messages/messages.gateway
+  - //messages/messages.mq
+  - //messages/messages.session
+  - //mq
+  - //types
+
+settings:
+  kotlin:
+    optIns:
+      - kotlinx.serialization.ExperimentalSerializationApi

@@ -1,0 +1,5 @@
+set(ARTIFACT_NAME contract)
+set(LIBRARY_VERSION 0.1.0)
+
+add_shared_library(LIBRARY_NAME LIBRARY_TEST_NAME ${ARTIFACT_NAME} ${LIBRARY_VERSION})
+include("${CMAKE_SOURCE_DIR}/CMakeInstall.cmake")

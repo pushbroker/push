@@ -1,0 +1,7 @@
+find_package(cppism.logging 0.1 CONFIG REQUIRED)
+find_package(cppism.stc 0.1 CONFIG REQUIRED)
+find_package(CURL 8.24 EXACT REQUIRED)
+find_package(DBus1 1.16 CONFIG REQUIRED)
+find_package(GTest 1.18 CONFIG REQUIRED)
+find_package(OpenSSL 4.1 CONFIG REQUIRED)
+find_package(Protobuf 37.1.0 CONFIG REQUIRED)

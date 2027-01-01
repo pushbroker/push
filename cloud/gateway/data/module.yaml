@@ -1,0 +1,12 @@
+product: jvm/lib
+
+apply:
+  - //templates/common.module-template.yaml
+
+dependencies:
+  - $libs.exposed
+  - $libs.koin.core
+  - $libs.postgresql
+  - $libs.r2dbc.pool
+  - //common
+  - //types

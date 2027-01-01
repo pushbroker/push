@@ -1,0 +1,10 @@
+{
+  "server": {
+    "port": 8082,
+    "websocket": {
+      "pingInterval": "PT1M",
+      "pongTimeout": "PT10S"
+    }
+  },
+  "clusterUrl": "ws://cluster.localhost:8081"
+}

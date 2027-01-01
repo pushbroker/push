@@ -1,0 +1,14 @@
+product: jvm/lib
+
+apply:
+  - //templates/common.module-template.yaml
+  - //templates/protobuf.module-template.yaml
+
+dependencies:
+  - //messages
+  - //types
+
+plugins:
+  protoc-gen-kts:
+    includes:
+      - //messages

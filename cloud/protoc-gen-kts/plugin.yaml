@@ -1,0 +1,12 @@
+tasks:
+  generate:
+    action: !generate
+      projectPath: ${project.rootDir}
+      modulePath: ${module.rootDir}
+      generatedSourcesPath: ${taskOutputDir}
+      settings: ${pluginSettings}
+
+generated:
+  sources:
+    - language: kotlin
+      directory: ${tasks.generate.action.generatedSourcesPath}
